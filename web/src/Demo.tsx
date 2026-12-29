@@ -37,7 +37,7 @@ export function Demo({ engine, clips, settings, patience, onPatience }: {
   const [asked, setAsked] = useState(clip.asked)
   const [loaded, setLoaded] = useState<{ id: string; pcm: Float32Array }>()
   const [playing, setPlaying] = useState(false)
-  const [now, setNow] = useState(0) // coarse clock for text and markers; the playhead itself is a CSS variable
+  const [now, setNow] = useState(0) // last event passed, so React only draws when one happens; the playhead itself is a CSS variable
   const [aloud, setAloud] = useState(true)
   const audio = useRef<HTMLAudioElement>(null), stage = useRef<HTMLDivElement>(null)
   const calm = useReducedMotion()
@@ -61,12 +61,12 @@ export function Demo({ engine, clips, settings, patience, onPatience }: {
       const ms = audio.current!.currentTime * 1000
       const shown = calm ? Math.floor(ms / 250) * 250 : ms
       stage.current!.style.setProperty("--p", String(Math.min(shown / length, 1)))
-      setNow(Math.floor(ms / 20) * 20)
+      setNow(Math.max(0, ...[1, sound, question].filter((t) => t !== undefined && t <= ms) as number[]))
       frame = requestAnimationFrame(tick)
     }
     tick()
     return () => cancelAnimationFrame(frame)
-  }, [playing, length, calm])
+  }, [playing, length, calm, sound, question])
 
   // Hearing the bot start is how an interruption feels: low note left for sound only, higher note right with the question.
   const soundIn = sound !== undefined && now >= sound, questionIn = question !== undefined && now >= question
