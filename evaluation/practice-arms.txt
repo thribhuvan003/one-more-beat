@@ -1,0 +1,32 @@
+LABELS ARE NOT AUDITED
+
+Ends ranked above pauses at 200 ms of quiet (0.5 is a coin flip): development all, flagged, ordinary; training
+  A 0.632 0.713 0.628 0.729
+  B 0.645 0.713 0.628 0.741
+  D 0.659 0.715 0.624 0.754
+  P 0.764 0.806 0.704 0.848
+  C 0.725 0.718 0.701 0.858
+  Q 0.864 0.869 0.838 0.957
+  QS 0.603
+
+arm policy                   all  flagged ordinary interrupted  mean ms flagged ms   p95  settings passing, also passes on training
+T   (300,)                 82.3%    87.7%    77.4%         124    300.0      300.0   300  1 of 6, True
+R   (300, 300)             82.3%    87.7%    77.4%         124    300.0      300.0   300  1 of 111, True
+A   (0.15, 200)            76.5%    78.3%    74.8%         120    287.2      242.4  1000  1 of 114, False
+AR  (0.15, 200, 280)       74.1%    73.2%    74.8%         118    298.2      314.9  1000  6 of 2109, True
+B   (0.15, 220)            73.7%    76.1%    71.6%         116    297.6      264.7  1000  2 of 114, True
+D   (0.15, 220)            73.0%    73.9%    72.3%         115    292.1      275.3  1000  1 of 114, True
+P   (0.25, 200)            63.8%    57.2%    69.7%         112    298.7      326.1  1000  6 of 114, True
+C   (0.25, 200)            67.6%    68.8%    66.5%         112    300.0      349.8   920  12 of 114, True
+reference: P
+Q   (0.25, 240)            51.2%    50.7%    51.6%          96    292.4      344.4   580  7 of 114, True
+Q0  (0.25, 240)            47.8%    53.6%    42.6%          87    486.3      430.8  1000  
+QS  (0.25, 240)            71.6%    78.5%    65.4%         110    333.4      303.8   992  
+points saved by Q over T, 95% by caller: {'all': '31.1 (22.9 to 44.8)', 'flagged': '37.0 (31.4 to 48.7)', 'ordinary': '25.8 (13.9 to 45.2)'}
+points saved by Q over T, 95% by agent: {'all': '31.1 (22.8 to 41.6)', 'flagged': '37.0 (24.4 to 53.3)', 'ordinary': '25.8 (20.1 to 33.1)'}
+points saved by Q over A, 95% by caller: {'all': '25.3 (17.1 to 32.0)', 'flagged': '27.5 (17.5 to 34.2)', 'ordinary': '23.2 (12.2 to 34.3)'}
+points saved by Q over A, 95% by agent: {'all': '25.3 (19.2 to 33.9)', 'flagged': '27.5 (21.3 to 42.5)', 'ordinary': '23.2 (15.3 to 31.2)'}
+points saved by Q over C, 95% by caller: {'all': '16.4 (7.9 to 24.0)', 'flagged': '18.1 (6.0 to 24.6)', 'ordinary': '14.8 (3.4 to 25.5)'}
+points saved by Q over C, 95% by agent: {'all': '16.4 (12.0 to 22.2)', 'flagged': '18.1 (7.3 to 32.1)', 'ordinary': '14.8 (9.8 to 19.4)'}
+points saved by Q over P, 95% by caller: {'all': '12.6 (5.1 to 19.8)', 'flagged': '6.5 (0.0 to 11.5)', 'ordinary': '18.1 (6.7 to 28.2)'}
+points saved by Q over P, 95% by agent: {'all': '12.6 (9.5 to 17.3)', 'flagged': '6.5 (2.9 to 12.8)', 'ordinary': '18.1 (12.6 to 22.4)'}

@@ -1,4 +1,4 @@
-"""Cut demo recordings from development calls. Usage: make_clips.py DATA AUDIO OUT_DIR < picks.json
+"""Cut demo recordings from development calls. Usage: make_clips.py DATA AUDIO OUT_DIR < training/picks.json
 
 picks: [{"id", "label", "note", "sid", "answer"}], where answer counts the kept answers of that call from 0.
 """

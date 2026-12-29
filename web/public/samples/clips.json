@@ -2,187 +2,250 @@
  {
   "id": "phone",
   "label": "A phone number",
-  "asked": "what is your phone number",
-  "note": "The caller paused twice inside the number.",
-  "end": 7260,
+  "asked": "Can you repeat the phone number?",
+  "note": "The caller reads ten digits in three groups and stops twice.",
+  "end": 7100,
   "words": [
    [
     "six",
-    610,
-    970
+    600,
+    960
    ],
    [
     "zero",
-    970,
-    1420
+    960,
+    1380
    ],
    [
     "three",
-    1480,
-    2080
+    1440,
+    2010
    ],
    [
     "six",
-    2880,
-    3240
+    2630,
+    3320
    ],
    [
     "zero",
-    3300,
-    3660
+    3320,
+    3770
    ],
    [
     "one",
-    3660,
-    4260
+    3770,
+    4430
    ],
    [
     "one",
-    5010,
-    5460
+    4970,
+    5390
    ],
    [
     "eight",
-    5550,
-    6060
+    5390,
+    5900
    ],
    [
     "nine",
-    6120,
-    6660
+    5960,
+    6470
    ],
    [
     "six",
-    6660,
-    7260
+    6470,
+    7100
+   ]
+  ]
+ },
+ {
+  "id": "help",
+  "label": "A slow start",
+  "asked": "How can i help you today?",
+  "note": "The caller says hi and stops for a moment before the rest.",
+  "end": 4900,
+  "words": [
+   [
+    "[noise]",
+    610,
+    670
+   ],
+   [
+    "hi",
+    1060,
+    1450
+   ],
+   [
+    "my",
+    1450,
+    1600
+   ],
+   [
+    "name",
+    1600,
+    1810
+   ],
+   [
+    "is",
+    1810,
+    1960
+   ],
+   [
+    "mary",
+    2020,
+    2350
+   ],
+   [
+    "rodriguez",
+    2350,
+    3220
+   ],
+   [
+    "i",
+    3580,
+    3820
+   ],
+   [
+    "would",
+    3820,
+    3940
+   ],
+   [
+    "like",
+    3940,
+    4090
+   ],
+   [
+    "to",
+    4090,
+    4240
+   ],
+   [
+    "pay",
+    4240,
+    4480
+   ],
+   [
+    "a",
+    4480,
+    4540
+   ],
+   [
+    "bill",
+    4540,
+    4900
+   ]
+  ]
+ },
+ {
+  "id": "company",
+  "label": "A company name",
+  "asked": "What is the company name?",
+  "note": "The caller stops just before the name.",
+  "end": 3070,
+  "words": [
+   [
+    "the",
+    610,
+    700
+   ],
+   [
+    "company",
+    700,
+    1210
+   ],
+   [
+    "is",
+    1210,
+    1690
+   ],
+   [
+    "fossil",
+    1930,
+    2440
+   ],
+   [
+    "gas",
+    2440,
+    3070
+   ]
+  ]
+ },
+ {
+  "id": "day",
+  "label": "A short, finished answer",
+  "asked": "What day would you like for your appointment?",
+  "note": "There is nothing to wait for here, so both bots should reply soon.",
+  "end": 1320,
+  "words": [
+   [
+    "wednesday",
+    600,
+    1320
    ]
   ]
  },
  {
   "id": "address",
-  "label": "An address",
-  "asked": "okay and the address",
-  "note": "",
-  "end": 12010,
+  "label": "One it gets wrong",
+  "asked": "Okay and what is your address?",
+  "note": "With the question it waits longer, but not long enough.",
+  "end": 8070,
   "words": [
    [
-    "the",
+    "it",
     610,
-    760
-   ],
-   [
-    "address",
-    760,
-    1270
+    730
    ],
    [
     "is",
-    1300,
-    1600
+    730,
+    1030
    ],
    [
     "two",
-    1750,
-    2110
-   ],
-   [
-    "five",
-    2110,
-    2470
-   ],
-   [
-    "four",
-    2470,
-    2980
-   ],
-   [
-    "first",
-    3480,
-    3990
-   ],
-   [
-    "street",
-    4020,
-    4740
-   ],
-   [
-    "forest",
-    5480,
-    6170
-   ],
-   [
-    "ranch",
-    6170,
-    6800
-   ],
-   [
-    "oregon",
-    7770,
-    8400
-   ],
-   [
-    "nine",
-    9610,
-    10210
+    1030,
+    1390
    ],
    [
     "two",
-    10270,
-    10660
+    1450,
+    1810
    ],
    [
     "one",
-    10660,
-    11110
+    1810,
+    2380
    ],
    [
-    "seven",
-    11170,
-    11620
+    "main",
+    2800,
+    3160
    ],
    [
-    "three",
-    11620,
-    12010
-   ]
-  ]
- },
- {
-  "id": "done",
-  "label": "A finished answer",
-  "asked": "is there anything else i can help you with",
-  "note": "",
-  "end": 3360,
-  "words": [
-   [
-    "[noise]",
-    600,
-    690
+    "street",
+    3160,
+    3580
    ],
    [
-    "no",
-    1800,
-    2100
+    "messing",
+    6210,
+    6570
    ],
    [
-    "that's",
-    2100,
-    2340
+    "harper",
+    6570,
+    6960
    ],
    [
-    "it",
-    2340,
-    2460
+    "valley",
+    6960,
+    7440
    ],
    [
-    "thank",
-    3000,
-    3210
-   ],
-   [
-    "you",
-    3210,
-    3360
+    "oregon",
+    7500,
+    8070
    ]
   ]
  }

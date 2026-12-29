@@ -1,0 +1,37 @@
+[
+ {
+  "id": "phone",
+  "label": "A phone number",
+  "sid": "4f0742cb05f74fee",
+  "answer": 2,
+  "note": "The caller reads ten digits in three groups and stops twice."
+ },
+ {
+  "id": "help",
+  "label": "A slow start",
+  "sid": "084d8144809747cc",
+  "answer": 0,
+  "note": "The caller says hi and stops for a moment before the rest."
+ },
+ {
+  "id": "company",
+  "label": "A company name",
+  "sid": "34d4ad8d33c04ca8",
+  "answer": 1,
+  "note": "The caller stops just before the name."
+ },
+ {
+  "id": "day",
+  "label": "A short, finished answer",
+  "sid": "d2f3ac438e7c4f41",
+  "answer": 1,
+  "note": "There is nothing to wait for here, so both bots should reply soon."
+ },
+ {
+  "id": "address",
+  "label": "One it gets wrong",
+  "sid": "5c761521b3004564",
+  "answer": 1,
+  "note": "With the question it waits longer, but not long enough."
+ }
+]

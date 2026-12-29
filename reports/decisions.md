@@ -9,6 +9,7 @@
 | Own Rust engine | ONNX Runtime Web | One small file and a shorter step. See `evaluation/speed.json` |
 | Thresholds are quantiles of each rival's scores | One fixed grid of probabilities | A shifted score would otherwise leave a rival with no usable settings |
 | Pick the page settings with the model's own speech detector | Reference pause times | The page has no reference times, so its mistakes should count |
+| The LiveKit run uses the running score at any point in a pause | One score 200 ms into it | It was better on practice calls, and it is what the page does |
 
 # Mistakes and their guards
 

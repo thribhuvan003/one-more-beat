@@ -97,6 +97,8 @@ if __name__ == "__main__":
         show("Q0", p, dev.stats(dev.fire("Q0", *p)), "")
         s = [dev.stats(dev.fire(f"QS{i}", *p)) for i in range(10)]
         show("QS", p, {k: np.mean([x[k] for x in s]) for k in s[0]} | {"interrupted": round(np.mean([x["interrupted"] for x in s]))}, "")
-        a, b = (dev.results(dev.wait(x, y)) for x, y in ((ref, found[ref]), ("Q", p)))
-        for key in "caller", "agent":
-            print(f"points saved by Q over {ref}, 95% by {key}:", {g: f"{x:.1f} ({lo:.1f} to {hi:.1f})" for g, (x, lo, hi, _) in replay.compare(a, b, key).items()})
+        b = dev.results(dev.wait("Q", p))
+        for ref in "T", "A", "C", "P":
+            a = dev.results(dev.wait(ref, found[ref]))
+            for key in "caller", "agent":
+                print(f"points saved by Q over {ref}, 95% by {key}:", {g: f"{x:.1f} ({lo:.1f} to {hi:.1f})" for g, (x, lo, hi, _) in replay.compare(a, b, key).items()})
