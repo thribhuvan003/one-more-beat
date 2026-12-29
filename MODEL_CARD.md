@@ -4,7 +4,7 @@
 
 **Size.** 954,370 weights in the audio part. 1.8 MB with the question part and 12,000 word vectors, in 8 bits.
 
-**Learned from.** 65,767 English clips from Pipecat's Smart Turn v3.2 training set (CC BY 4.0), 1,641 of them held out... and 1,239 answers from Harper Valley training callers (CC BY 4.0) for the question part only. Trained on four processor cores.
+**Learned from.** 64,191 English clips from Pipecat's Smart Turn v3.2 training set (CC BY 4.0), with 1,576 more held out. The question part also learned from 1,239 answers by Harper Valley training callers (CC BY 4.0). Trained on four processor cores.
 
 **Tested on**
 

@@ -22,7 +22,7 @@
 
 eot-bench was run once, after every weight and setting was frozen (English, 2,288 turns).
 
-**Limits.** The question helped on bank calls but made no measurable difference on eot-bench. Smart Turn is better on its own test clips (93% against 84%). The bank-call numbers are provisional: settings were chosen on those calls, and a person still has to check the pause labels. English only.
+**Limits.** The question helped on bank calls but made no measurable difference on eot-bench. Smart Turn is better on its own test clips (93.1% against 84.5%). The bank-call numbers are provisional: settings were chosen on those calls, and a person still has to check the pause labels. English only.
 
 ## Run it
 
