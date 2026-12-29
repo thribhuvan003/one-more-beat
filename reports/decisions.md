@@ -19,3 +19,4 @@
 | Memory growth in WebAssembly emptied old views | `engine.js` takes the views again, `tests/parity.py` runs a question first |
 | The page and the scored policy were two copies of one rule | `tests/test_policy.py`, 500 random calls |
 | The LiveKit harness did not start with the newest pyarrow | Rehearsed on practice calls before the only real run |
+| The near-duplicate search matched eight pairs of calls by a shared low hum | It now ignores sound below 100 Hz, and must still find a known 10 s copy |

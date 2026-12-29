@@ -1,6 +1,4 @@
-"""Train the audio trunk on Pipecat features. Usage: torchrun --nproc-per-node 4 train_trunk.py FEATURES OUT.pt EPOCHS [START.pt]
-
-With START.pt it carries on from those weights, a quarter as fast, and also hears the Harper Valley training callers.
+"""Train the audio trunk on Pipecat features. Usage: torchrun --nproc-per-node 4 train_trunk.py FEATURES OUT.pt EPOCHS
 
 Two shards that training never sees choose the epoch. One step is 64 clips of similar length, shared by the
 processes. A GRU trains many times faster on one thread per process than on one process with many threads.
@@ -10,7 +8,7 @@ from pathlib import Path
 import numpy as np, torch, torch.distributed as dist, torch.nn.functional as F
 from model import Trunk
 
-HOLDOUT, BATCH, LR, HARPER = ("00081", "00082"), 64, 2e-3, 5
+HOLDOUT, BATCH, LR = ("00081", "00082"), 64, 2e-3
 
 
 def load(folder, names):
@@ -86,18 +84,16 @@ def share_gradients(net):
 
 
 if __name__ == "__main__":
-    folder, out, epochs, start = Path(sys.argv[1]), sys.argv[2], int(sys.argv[3]), sys.argv[4:]
+    folder, out, epochs = Path(sys.argv[1]), sys.argv[2], int(sys.argv[3])
     dist.init_process_group("gloo"); rank, world = dist.get_rank(), dist.get_world_size()
     torch.set_num_threads(1); torch.manual_seed(0); rng = np.random.default_rng(0)
     log = print if rank == 0 else lambda *a, **k: None
     names = sorted(p.stem for p in folder.glob("*.done"))
     train, held = load(folder, [n for n in names if n not in HOLDOUT]), load(folder, HOLDOUT)
-    if start: train += load(folder, ["harper"]) * HARPER
     net = Trunk()
     some = np.concatenate([a[b][s:e] for a, s, e in train[::50] for b in ("wide", "phone")]).astype(np.float32)
     net.mean[:], net.std[:] = torch.tensor(some.mean(0)), torch.tensor(some.std(0) + 1e-5)
-    if start: net.load_state_dict(torch.load(start[0]))
-    opt = torch.optim.AdamW(net.parameters(), LR / 4 if start else LR, weight_decay=.01)
+    opt = torch.optim.AdamW(net.parameters(), LR, weight_decay=.01)
     steps = epochs * (len(train) // BATCH)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda i: min(i / 200, 1) * (.5 + .5 * math.cos(math.pi * min(i / steps, 1))))
     log(len(train), "train clips", len(held), "held out", sum(p.numel() for p in net.parameters()), "weights", flush=True)
