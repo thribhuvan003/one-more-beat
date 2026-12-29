@@ -1,4 +1,4 @@
-"""Offline checks for evaluation/eot_adapter.py with made-up audio. Needs the same BEAT_ variables."""
+"""Offline checks for evaluation/eot_adapter.py with made-up audio."""
 import sys, unittest
 from pathlib import Path
 import numpy as np

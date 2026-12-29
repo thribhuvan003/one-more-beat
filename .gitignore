@@ -1,7 +1,6 @@
 *.npy
 *.onnx
 *.parquet
-*.pt
 .env*
 .pytest_cache/
 .venv/

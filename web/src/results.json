@@ -1,4 +1,4 @@
-{"speed_ms":0.18,
+{"speed_ms":0.18,"speed_onnx_ms":0.5,"download_mb":1.7,"limits":"placeholder limits",
 "benchmark_turns":2288,
 "benchmark":[
 {"name":"One More Beat","ours":true,"wait_ms_at_5pct":1300,"cut_pct_at_600ms":20},

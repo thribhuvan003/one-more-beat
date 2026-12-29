@@ -1,10 +1,10 @@
 """One More Beat for LiveKit's eot-bench harness, running the shipped int8 weights.
 
-Set BEAT_TRUNK, BEAT_QUESTION and BEAT_WORDS to the trained files. Reads caller audio and the bot's last line only.
+Reads caller audio and the bot's last line only.
 Every score comes from the audio up to that moment. A turn's prefixes are cut from one recording, so the state is
 carried on when a new prefix starts with exactly the samples already heard, and rebuilt from zero otherwise.
 """
-import os, sys
+import sys
 from pathlib import Path
 import numpy as np, torch
 sys.path.insert(0, str(Path(__file__).parent.parent / "training"))
@@ -13,6 +13,7 @@ from features import FRAME, KEEP, LogMel
 from words import Words
 
 torch.set_num_threads(1)
+WEIGHTS = Path(__file__).parent.parent / "weights"
 
 
 def last_bot_line(messages):
@@ -24,8 +25,8 @@ class SoundOnly:
     adapter_id = "one-more-beat-sound"
 
     def __init__(self):
-        self.words = Words(os.environ["BEAT_WORDS"])
-        self.net, self.arm = shipped(os.environ["BEAT_TRUNK"], os.environ["BEAT_QUESTION"], self.words)
+        self.words = Words(WEIGHTS)
+        self.net, self.arm = shipped(WEIGHTS / "trunk.pt", WEIGHTS / "question.pt", self.words)
         self.fe = LogMel()
         self.heard = None
 

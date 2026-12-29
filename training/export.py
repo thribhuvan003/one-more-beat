@@ -1,7 +1,7 @@
 """Pack the trained weights for the browser. Usage: export.py TRUNK.pt QUESTION.pt WORDS_DIR WEB_MODEL_DIR
 
 Matrices become int8 with one scale per output row; the rest stays float32. `rounded` applies the same rounding to a
-PyTorch model, so every score we report comes from the weights that ship. Also writes audio.onnx for comparison runs.
+PyTorch model, so every score we report comes from the weights that ship. Also writes bench/audio.onnx for the speed comparison.
 """
 import json, shutil, sys
 from pathlib import Path
@@ -83,5 +83,5 @@ if __name__ == "__main__":
     blob = pack(net, arm)
     (Path(web) / "model.bin").write_bytes(blob)
     shutil.copy(Path(folder) / "words.json", web)
-    onnx(net, "audio.onnx")
+    onnx(net, Path(__file__).parent.parent / "bench/audio.onnx")
     print("model.bin", len(blob), "bytes")

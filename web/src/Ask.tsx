@@ -2,25 +2,19 @@ import { SendIcon } from "lucide-react"
 import { motion } from "motion/react"
 import { useMemo, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { facts } from "@/facts"
+import { matcher } from "@/chat"
 
-const SURE = 0.55
 const starters = ["What does this do?", "How is it so small?", "Where does it fail?", "Is my voice uploaded?"]
 
-/** Answers come from facts.ts only. The nearest prepared question wins, or it says it does not know. */
+/** Answers come from facts.ts only. */
 export function Ask({ embed }: { embed: (text: string) => Float32Array }) {
-  const known = useMemo(() => facts.flatMap((f) => f.asked.map((q) => ({ v: embed(q), answer: f.answer }))), [embed])
+  const answer = useMemo(() => matcher(embed), [embed])
   const [log, setLog] = useState<{ q: string; a: string }[]>([])
   const [text, setText] = useState("")
 
   function ask(q: string) {
     if (!q.trim()) return
-    const v = embed(q)
-    const [best, a] = known.reduce<[number, string]>((top, k) => {
-      const s = k.v.reduce((sum, x, i) => sum + x * v[i], 0)
-      return s > top[0] ? [s, k.answer] : top
-    }, [-1, ""])
-    setLog([...log, { q, a: best >= SURE ? a : "I only know about this project, and I have no answer for that. Try one of the questions below." }])
+    setLog([...log, { q, a: answer(q) ?? "I only know about this project, and I have no answer for that. Try one of the questions below." }])
     setText("")
   }
 

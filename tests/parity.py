@@ -1,4 +1,4 @@
-"""The browser engine must agree with PyTorch within 1e-4 in probability. Usage: parity.py TRUNK.pt QUESTION.pt WORDS_DIR
+"""The browser engine must agree with PyTorch within 1e-4 in probability. Usage: parity.py WEIGHTS_DIR
 
 Compares the whole sequence in Python, 20 ms steps in Python, and the shipped WASM file run by Node.
 """
@@ -12,8 +12,9 @@ from features import FRAME, LogMel
 from words import Words
 
 torch.set_num_threads(1)
-words = Words(sys.argv[3])
-net, arm = shipped(*sys.argv[1:3], words)
+weights = Path(sys.argv[1])
+words = Words(weights)
+net, arm = shipped(weights / "trunk.pt", weights / "question.pt", words)
 rng, n = np.random.default_rng(0), 500
 t = np.arange(n * FRAME) / 16000
 audio = {"silence": 0 * t, "noise": rng.normal(0, .1, len(t)), "impulse": (np.arange(len(t)) % 7001 == 0) * .9,

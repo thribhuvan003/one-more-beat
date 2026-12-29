@@ -26,7 +26,7 @@ export async function loadEngine() {
 }
 
 /** Average word vector of a text. The vectors are the tail of model.bin, already here for the question branch. */
-function embedder(split: (text: string) => number[], model: ArrayBuffer, rows: number) {
+export function embedder(split: (text: string) => number[], model: ArrayBuffer, rows: number) {
   const size = 64, table = new Int8Array(model, model.byteLength - rows * size)
   return (text: string) => {
     const v = new Float32Array(size)
