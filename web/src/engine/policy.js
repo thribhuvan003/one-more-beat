@@ -1,4 +1,4 @@
-// When would the bot reply? The same rules as evaluation/online.py, one 20 ms frame at a time.
+// When would the bot reply? The same rule as evaluation/page_policy.py, one 20 ms frame at a time.
 export const STEP = 20, LIMIT = 1000, ONSET = 3;
 
 /** lane: { score: 1 | 2, threshold, wait }. Feed logits in order; true on the frame where the bot would reply. */

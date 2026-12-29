@@ -1,0 +1,31 @@
+One More Beat
+Copyright 2026 thribhuvan003. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Every weight in web/public/model was trained here. No weights from CueLight, Smart Turn or LiveKit are included.
+
+Design and code
+- CueLight, Copyright 2026 sshah03, Apache-2.0. https://github.com/sshah03/CueLight
+  The streaming network shape and the AudioWorklet come from CueLight. The worklet was changed so it only drops samples
+  that exist. Before, 8 s at 48 kHz came out as 129,000 samples instead of 128,000.
+- shadcn/ui, MIT. https://ui.shadcn.com
+
+Data the model learned from
+- Smart Turn v3.2 training data, Pipecat / Daily, with audio from Liva AI, Midcentury and MundoAI, CC BY 4.0. English
+  clips only, relabelled by frame, half of them passed through a simulated phone line.
+  https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-train
+- Harper Valley Bank, Gridspace and Stanford University, CC BY 4.0. Simulated bank calls. The demo recordings are cut
+  and resampled from its development callers. https://github.com/cricketclub/gridspace-stanford-harper-valley
+- Silero VAD, MIT, marked where speech is in the training clips. https://github.com/snakers4/silero-vad
+- potion-base-2M, Copyright (c) 2024 Thomas van Dongen, MIT. The word vectors, cut to 12,000 pieces and rounded to
+  8 bits. https://huggingface.co/minishlab/potion-base-2M
+
+Used to measure, not included
+- eot-bench, LiveKit, Apache-2.0. https://github.com/livekit/eot-bench
+- Smart Turn v3.2, Copyright (c) 2024-2025 Daily, BSD-2-Clause. https://github.com/pipecat-ai/smart-turn
+- ONNX Runtime Web, Microsoft, MIT. https://github.com/microsoft/onnxruntime
+
+Pictures: Rough.js (MIT) and the Excalifont typeface (OFL-1.1).
+Page fonts: Atkinson Hyperlegible Next (OFL-1.1). Icons: Lucide (ISC).
+
+Please don't use this project to identify speakers or clone voices.
+Licences: https://creativecommons.org/licenses/by/4.0/
