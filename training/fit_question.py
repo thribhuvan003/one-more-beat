@@ -2,10 +2,13 @@
 
 Rivals: B adds one number when the question asks for a field, D also sees elapsed time, P is the question without the
 sound, C is all of Q but is told the same line for every answer, so Q against C is what the question itself adds.
-Settings are chosen by leaving out callers inside the training calls; development calls are only scored.
+Settings are chosen by leaving out bot lines inside the training calls, because a visitor can type any line;
+development calls are only scored.
 Writes WORK/arms-train.npz and WORK/arms-dev.npz with one row of 40 logits per pause or end.
 """
-import sys
+import re, sys, zlib
+from itertools import product
+from multiprocessing import Pool
 from pathlib import Path
 import numpy as np, torch, torch.nn.functional as F
 from torch import nn
@@ -14,7 +17,7 @@ import replay, split
 from model import Adapter, Question
 from words import Words
 
-DROP, FOLDS = .2, 5
+DROP, WORD_DROP, FOLDS = .2, .3, 5
 SAME = 0           # the word pieces of one fixed line, set in main
 
 
@@ -28,7 +31,8 @@ class Fold:
         s.y = torch.tensor([float(k == len(x.pauses)) for x, k in zip(a, s.pause)])
         s.flag = torch.tensor([float(x.flagged) for x in a])
         s.time = torch.tensor([((x.pauses + [(x.end, 0)])[k][0] - x.origin) / 1e4 for x, k in zip(a, s.pause)]) + torch.tensor(s.step) * .002
-        s.caller = np.array([x.caller for x in a])
+        text = [" ".join(re.findall("[a-z]+", x.question.lower())) for x in s.answers]
+        s.fold = np.array([zlib.crc32(t.encode()) % FOLDS for t in text])[s.turn]     # the same line is always in one fold
         s.ids = torch.tensor([words(x.question) for x in s.answers])
         key = s.turn * 100 + s.pause
         _, s.row, n = np.unique(key, return_inverse=True, return_counts=True)
@@ -65,6 +69,7 @@ def train(kind, f, rows, words, epochs, decay, seed=0):
     of = dict(zip(turns, np.split(rows, first[1:])))
     for _ in range(epochs):
         ids = f.ids * torch.tensor(rng.random(len(f.ids)) > DROP)[:, None]      # one answer in five has no question
+        ids = ids * torch.tensor(rng.random(ids.shape) > WORD_DROP)            # and any word may be missing
         for part in np.array_split(rng.permutation(turns), max(len(turns) // 64, 1)):
             i = np.concatenate([of[t] for t in part])
             out = f.z[i] + arm.base + arm.delta(f, i, ids)
@@ -79,34 +84,36 @@ def run(arm, f, ids=None):
     return (f.z + arm.delta(f, i, f.ids if ids is None else ids)).numpy()        # base left out: thresholds absorb it
 
 
+def left_out(kind, setting, k):
+    """Summed loss on fold k of an arm trained on the others."""
+    arm, m = train(kind, TR, np.flatnonzero(TR.fold != k), WORDS, *setting), torch.tensor(TR.fold == k)
+    with torch.no_grad(): p = torch.tensor(run(arm, TR)) + arm.base
+    return (F.binary_cross_entropy_with_logits(p, TR.y, reduction="none") * TR.w)[m].sum().item()
+
+
+def fit(kind, setting): return train(kind, TR, np.arange(len(TR.turn)), WORDS, *setting).state_dict()
+
+
 if __name__ == "__main__":
     data, work, out = sys.argv[1], Path(sys.argv[2]), sys.argv[3]
-    torch.set_num_threads(1)
-    words = Words(work)
-    tr, dev = (Fold(data, work, n, words) for n in ("train", "dev"))
-    SAME = torch.tensor([words("how can i help you today")])
-    group = tr.caller % FOLDS
-    arms = {"A": (tr.z.numpy(), dev.z.numpy())}
-    for kind in "BDPCQ":
-        best = (9,)
-        for epochs, decay in ((5, .01), (15, .01), (15, .3), (40, .3)) if kind in "PCQ" else ((40, 0),):
-            loss = 0
-            for k in range(FOLDS):
-                arm = train(kind, tr, np.flatnonzero(group != k), words, epochs, decay)
-                with torch.no_grad(): p = torch.tensor(run(arm, tr)) + arm.base
-                m = torch.tensor(group == k)
-                loss += (F.binary_cross_entropy_with_logits(p, tr.y, reduction="none") * tr.w)[m].sum().item()
-            loss /= tr.w.sum().item()
-            print(kind, epochs, decay, "left-out loss", round(loss, 4), flush=True)
-            best = min(best, (loss, epochs, decay))
-        arm = train(kind, tr, np.arange(len(tr.turn)), words, *best[1:])
-        arms[kind] = run(arm, tr), run(arm, dev)
-        if kind == "Q":
-            torch.save(arm.state_dict(), out)
-            assert np.array_equal(run(arm, dev, dev.ids * 0), dev.z.numpy()), "no question must equal audio only"
-            rng = np.random.default_rng(0)
-            for s in range(10):                                              # QS: some other training line
-                arms[f"QS{s}"] = (run(arm, tr, tr.ids[rng.permutation(len(tr.ids))]),
-                                  run(arm, dev, tr.ids[rng.permutation(len(tr.ids))[:len(dev.ids)]]))
-    for j, f, n in (0, tr, "train"), (1, dev, "dev"):
+    torch.set_num_threads(1); torch.multiprocessing.set_sharing_strategy("file_system")
+    WORDS = Words(work)
+    SAME = torch.tensor([WORDS("how can i help you today")])
+    TR, DEV = (Fold(data, work, n, WORDS) for n in ("train", "dev"))
+    tries = [(k, s) for k in "BDPCQ" for s in (((8, .3), (15, .3), (30, .3), (15, 3)) if k in "PCQ" else ((40, 0),))]
+    with Pool(4) as p:
+        loss = np.reshape(p.starmap(left_out, [(*t, k) for t, k in product(tries, range(FOLDS))], chunksize=1), (-1, FOLDS)).sum(1) / TR.w.sum().item()
+        for t, l in zip(tries, loss): print(*t, "left-out loss", round(l, 4))
+        best = [min((l, t) for t, l in zip(tries, loss) if t[0] == k)[1] for k in "BDPCQ"]
+        fitted = dict(zip("BDPCQ", p.starmap(fit, best, chunksize=1)))
+    arms = {"A": (TR.z.numpy(), DEV.z.numpy())}
+    for kind, state in fitted.items():
+        arm = Arm(kind, WORDS).eval(); arm.load_state_dict(state)
+        arms[kind] = run(arm, TR), run(arm, DEV)
+    torch.save(arm.state_dict(), out)
+    assert np.array_equal(run(arm, DEV, DEV.ids * 0), DEV.z.numpy()), "no question must equal audio only"
+    rng = np.random.default_rng(0)
+    for s in range(10):                                                      # QS: some other training line
+        arms[f"QS{s}"] = (run(arm, TR, TR.ids[rng.permutation(len(TR.ids))]), run(arm, DEV, TR.ids[rng.permutation(len(TR.ids))[:len(DEV.ids)]]))
+    for j, f, n in (0, TR, "train"), (1, DEV, "dev"):
         np.savez_compressed(work / f"arms-{n}.npz", **{k: f.grid(v[j]) for k, v in arms.items()})
