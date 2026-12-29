@@ -1,0 +1,189 @@
+[
+ {
+  "id": "phone",
+  "label": "A phone number",
+  "asked": "what is your phone number",
+  "note": "The caller paused twice inside the number.",
+  "end": 7260,
+  "words": [
+   [
+    "six",
+    610,
+    970
+   ],
+   [
+    "zero",
+    970,
+    1420
+   ],
+   [
+    "three",
+    1480,
+    2080
+   ],
+   [
+    "six",
+    2880,
+    3240
+   ],
+   [
+    "zero",
+    3300,
+    3660
+   ],
+   [
+    "one",
+    3660,
+    4260
+   ],
+   [
+    "one",
+    5010,
+    5460
+   ],
+   [
+    "eight",
+    5550,
+    6060
+   ],
+   [
+    "nine",
+    6120,
+    6660
+   ],
+   [
+    "six",
+    6660,
+    7260
+   ]
+  ]
+ },
+ {
+  "id": "address",
+  "label": "An address",
+  "asked": "okay and the address",
+  "note": "",
+  "end": 12010,
+  "words": [
+   [
+    "the",
+    610,
+    760
+   ],
+   [
+    "address",
+    760,
+    1270
+   ],
+   [
+    "is",
+    1300,
+    1600
+   ],
+   [
+    "two",
+    1750,
+    2110
+   ],
+   [
+    "five",
+    2110,
+    2470
+   ],
+   [
+    "four",
+    2470,
+    2980
+   ],
+   [
+    "first",
+    3480,
+    3990
+   ],
+   [
+    "street",
+    4020,
+    4740
+   ],
+   [
+    "forest",
+    5480,
+    6170
+   ],
+   [
+    "ranch",
+    6170,
+    6800
+   ],
+   [
+    "oregon",
+    7770,
+    8400
+   ],
+   [
+    "nine",
+    9610,
+    10210
+   ],
+   [
+    "two",
+    10270,
+    10660
+   ],
+   [
+    "one",
+    10660,
+    11110
+   ],
+   [
+    "seven",
+    11170,
+    11620
+   ],
+   [
+    "three",
+    11620,
+    12010
+   ]
+  ]
+ },
+ {
+  "id": "done",
+  "label": "A finished answer",
+  "asked": "is there anything else i can help you with",
+  "note": "",
+  "end": 3360,
+  "words": [
+   [
+    "[noise]",
+    600,
+    690
+   ],
+   [
+    "no",
+    1800,
+    2100
+   ],
+   [
+    "that's",
+    2100,
+    2340
+   ],
+   [
+    "it",
+    2340,
+    2460
+   ],
+   [
+    "thank",
+    3000,
+    3210
+   ],
+   [
+    "you",
+    3210,
+    3360
+   ]
+  ]
+ }
+]

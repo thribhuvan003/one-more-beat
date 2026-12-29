@@ -1,7 +1,13 @@
+*.npy
+*.onnx
+*.parquet
+*.pt
+.env*
+.pytest_cache/
 .venv/
 __pycache__/
-node_modules/
-.env*
-*.parquet
-*.npy
 data_private/
+engine/target/
+evaluation/pauses.csv
+node_modules/
+web/dist/

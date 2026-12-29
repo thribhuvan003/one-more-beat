@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+
+/* Blue means waiting or a reply after the caller finished. Amber means cutting in. Nothing else uses them. */
+@theme {
+  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --color-background: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-foreground: #23272e;
+  --color-muted-foreground: #5d6673;
+  --color-border: #d8dde5;
+  --color-input: #c3cad5;
+  --color-wait: #2f62d9;
+  --color-wait-soft: #e3ebfc;
+  --color-cut: #a84a06;
+  --color-cut-soft: #fbe9d7;
+  --color-primary: var(--color-foreground);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #e9ecf1;
+  --color-secondary-foreground: var(--color-foreground);
+  --color-accent: #eceff4;
+  --color-accent-foreground: var(--color-foreground);
+  --color-ring: var(--color-wait);
+}
+
+@layer base { *, ::before, ::after { border-color: var(--color-border); } }
+
+html { scroll-behavior: smooth; }
+body { @apply bg-background text-foreground font-sans text-[17px] leading-relaxed antialiased; }
+h2 { @apply text-2xl font-semibold tracking-tight text-balance; }
+
+/* Everything on the timeline is drawn once and uncovered by the playhead. --p runs from 0 to 1. */
+.uncover { clip-path: inset(-2rem calc((1 - var(--p)) * 100%) -2rem -2rem); }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
