@@ -1,0 +1,12 @@
+{
+  "harness_version": "0.1.0",
+  "span_set_id": "ae1859ae5a1f",
+  "dataset": {
+    "path": "livekit/eot-bench-data",
+    "split": "validation",
+    "min_silence_span": 0.1,
+    "revision": "ae834af9e9bddf73d1f550c190aaeb99bf31f523",
+    "language": "en"
+  },
+  "n_spans": 4049
+}

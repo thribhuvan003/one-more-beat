@@ -8,7 +8,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 (cd "$here/.." && sha256sum -c --quiet evaluation/frozen.sha256)
 [ "$(git -C "$1" rev-parse HEAD)" = 40ecb13606bab9f284b71ae7ab04b6fa2345ceca ]
 date -u > "$here/final-was-run"
-export PYTHONPATH="$here"
+export PYTHONPATH="$here" HF_HUB_DISABLE_XET=1
 cd "$1"
 for adapter in SoundOnly SoundAndQuestion; do
   "$2" -m eot_harness predict --path livekit/eot-bench-data --revision ae834af9e9bddf73d1f550c190aaeb99bf31f523 --name en \

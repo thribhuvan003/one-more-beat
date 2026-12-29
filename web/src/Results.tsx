@@ -21,7 +21,7 @@ function Benchmark() {
       </div>
       <ol className="grid gap-3">
         {rows.map((m) => (
-          <motion.li key={m.name} layout transition={{ type: "spring", stiffness: 380, damping: 36 }}
+          <motion.li key={m.name} layout="position" layoutDependency={view} transition={{ type: "spring", stiffness: 380, damping: 36 }}
             className={`grid items-center gap-x-4 sm:grid-cols-[15rem_1fr] ${m.ours ? "font-semibold" : ""}`}>
             <span>{m.name}</span>
             <span className="flex items-center gap-3">

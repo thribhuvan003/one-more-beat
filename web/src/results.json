@@ -1,8 +1,23 @@
-{"speed_ms":0.18,"speed_onnx_ms":0.5,"download_mb":1.7,"limits":"placeholder limits",
-"benchmark_turns":2288,
-"benchmark":[
-{"name":"One More Beat","ours":true,"wait_ms_at_5pct":1300,"cut_pct_at_600ms":20},
-{"name":"SmartTurn v3.2","ours":false,"wait_ms_at_5pct":1384,"cut_pct_at_600ms":22.9},
-{"name":"Fixed timer","ours":false,"wait_ms_at_5pct":1600,"cut_pct_at_600ms":33.4}],
-"numbers":[{"what":"x","value":"0","against":"placeholder"}],
-"question":["placeholder"]}
+{
+ "speed_ms": 0.17,
+ "speed_onnx_ms": 0.37,
+ "download_mb": 1.6,
+ "benchmark_turns": 2288,
+ "benchmark": [
+  { "name": "One More Beat", "ours": true, "wait_ms_at_5pct": 1384, "cut_pct_at_600ms": 22.8 },
+  { "name": "Smart Turn v3.2", "ours": false, "wait_ms_at_5pct": 1384, "cut_pct_at_600ms": 22.9 },
+  { "name": "LiveKit v1.1-mini", "ours": false, "wait_ms_at_5pct": 1124, "cut_pct_at_600ms": 12.9 },
+  { "name": "Fixed timer", "ours": false, "wait_ms_at_5pct": 1600, "cut_pct_at_600ms": 33.4 }
+ ],
+ "numbers": [
+  { "what": "One 20 ms step", "value": "0.17 ms", "against": "2.1 times faster than ONNX Runtime Web running the same network" },
+  { "what": "Whole download", "value": "1.6 MB", "against": "7 times smaller than Smart Turn v3.2 and ONNX Runtime Web together" },
+  { "what": "Pauses cut into on practice bank calls", "value": "51%", "against": "82% for a 300 ms timer, at the same average wait" }
+ ],
+ "question": [
+  "On practice bank calls, yes. At the same average wait of about 0.3 s, the bot cut into 51% of pauses with the question and 68% when the same network was told one fixed line instead.",
+  "On LiveKit’s benchmark, no. The question made no difference we could measure there. It learned from bank questions, and those conversations are different.",
+  "Treat the bank-call numbers as provisional. The settings were chosen on those same calls, and a person still has to check the pauses a machine marked."
+ ],
+ "limits": "It still cuts into about half of the pauses in practice bank calls when it must reply in 0.3 s. Long addresses are hardest: try “One it gets wrong”. The question only helped on bank calls, LiveKit’s own small model is clearly better on LiveKit’s benchmark, and Smart Turn wins on its own test, 93% against 84%."
+}
