@@ -36,7 +36,8 @@ def same_wave(a, b, shift):
     """Best match (0 to 1) of any second of a with b at that shift, give or take 25 ms."""
     x, y, best = lh.caller(a)[::2], lh.caller(b)[::2], 0
     for i in range(max(0, 200 - shift), min(len(x), len(y) - shift - 200) - 8000, 8000):
-        u, v = x[i:i + 8000], y[i + shift - 200:i + shift + 8200]
+        u, v = np.diff(x[i:i + 8001]), np.diff(y[i + shift - 200:i + shift + 8201])      # no constant offset
+        if len(u) < 8000 or u.std() < 5e-4: continue                                     # nothing but line noise
         size = np.sqrt(np.convolve(v * v, np.ones(8000), "valid") * (u @ u))
         best = max(best, np.abs(np.correlate(v, u, "valid") / (size + 1e-6)).max())
     return round(float(best), 2)
