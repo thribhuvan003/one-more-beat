@@ -1,7 +1,8 @@
 """Pick one policy per arm on development and compare. Usage: compare_arms.py DATA WORK
 
 Same limits, grids and selection order as EVALUATION.md in the build pack. Labels are unaudited, so provisional.
-T one timer, R question rule, A audio, AR audio + longer wait if flagged, B/D/P fitted rivals, Q audio + question,
+T one timer, R question rule, A audio, AR audio + longer wait if flagged, B/D/P fitted rivals,
+C Q's network told one fixed line, Q audio + question,
 Q0 Q's policy with the question removed, QS Q's policy with some other question (mean of 10 shuffles).
 """
 import sys
@@ -14,7 +15,7 @@ MIN, FLAGGED_MIN = range(200, 301, 20), range(200, 601, 20)
 SCORE = [round(.05 * i, 2) for i in range(1, 20)]   # share of the arm's own training scores left below the threshold
 GRID = {"T": [(x,) for x in MIN], "R": [(a, b) for a in MIN for b in FLAGGED_MIN if b >= a],
         "AR": [(t, a, b) for t in SCORE for a in MIN for b in FLAGGED_MIN if b >= a],
-        **{k: list(product(SCORE, MIN)) for k in "ABDPQ"}}
+        **{k: list(product(SCORE, MIN)) for k in "ABDPCQ"}}
 
 
 class Fold:
@@ -73,13 +74,13 @@ def auc(f, arm, keep):
 if __name__ == "__main__":
     train, dev = (Fold(sys.argv[1], Path(sys.argv[2]), n) for n in ("train", "dev"))
     print("LABELS ARE NOT AUDITED\n\nEnds ranked above pauses at 200 ms of quiet (0.5 is a coin flip): development all, flagged, ordinary; training")
-    for arm in "ABDPQ": print(f"  {arm}", *(f"{auc(*x):.3f}" for x in ((dev, arm, dev.flag | True), (dev, arm, dev.flag), (dev, arm, ~dev.flag), (train, arm, train.flag | True))))
+    for arm in "ABDPCQ": print(f"  {arm}", *(f"{auc(*x):.3f}" for x in ((dev, arm, dev.flag | True), (dev, arm, dev.flag), (dev, arm, ~dev.flag), (train, arm, train.flag | True))))
     print("  QS", f"{np.mean([auc(dev, f'QS{i}', dev.flag | True) for i in range(10)]):.3f}")
     t, tt = (f.stats(np.full(len(f.gap), 300)) for f in (dev, train))
     print(f"\n{'arm':4}{'policy':20}{'all':>8}{'flagged':>9}{'ordinary':>9}{'interrupted':>12}{'mean ms':>9}{'flagged ms':>11}{'p95':>6}  settings passing, also passes on training")
     show = lambda n, p, r, tail: print(f"{n:4}{str(p):20}{r['all']:8.1%}{r['flagged']:9.1%}{r['ordinary']:9.1%}{r['interrupted']:12}{r['mean']:9.1f}{r['fmean']:11.1f}{r['p95']:6.0f}  {tail}")
     found = {}
-    for arm in ("T", "R", "A", "AR", "B", "D", "P"):
+    for arm in ("T", "R", "A", "AR", "B", "D", "P", "C"):
         best, n = pick(dev, arm, t)
         if best is None: print(f"{arm:4}no setting meets the limits (0 of {len(GRID[arm])})"); continue
         found[arm] = best[3]

@@ -1,0 +1,8 @@
+{"speed_ms":0.18,
+"benchmark_turns":2288,
+"benchmark":[
+{"name":"One More Beat","ours":true,"wait_ms_at_5pct":1300,"cut_pct_at_600ms":20},
+{"name":"SmartTurn v3.2","ours":false,"wait_ms_at_5pct":1384,"cut_pct_at_600ms":22.9},
+{"name":"Fixed timer","ours":false,"wait_ms_at_5pct":1600,"cut_pct_at_600ms":33.4}],
+"numbers":[{"what":"x","value":"0","against":"placeholder"}],
+"question":["placeholder"]}

@@ -33,7 +33,7 @@ const checks = {
       await page.getByRole("button", { name: "Play answer" }).click();
       await page.evaluate(() => { document.querySelector("audio").playbackRate = 8; });
       await page.getByRole("button", { name: "Replay" }).waitFor({ timeout: 20000 });
-      const said = page.getByRole("status").getByText(/^(Both make the same call|Sound only)/);
+      const said = page.locator("[aria-label=Demo]").getByRole("status").getByText(/^(Both make the same call|Sound only)/);
       console.log("   ", clip.id, "|", await said.innerText({ timeout: 2000 }));
     }
     assert.deepEqual(seen, { errors: [], away: [] });
@@ -57,10 +57,18 @@ const checks = {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "page scrolls sideways at 360 px");
     await page.getByRole("button", { name: "Play answer" }).focus();
     await page.keyboard.press("Enter");
-    await page.getByRole("button", { name: "Pause" }).waitFor();
+    await page.getByRole("button", { name: "Pause", exact: true }).waitFor();
     await page.getByLabel("Your question").fill("where does it fail");
     await page.keyboard.press("Enter");
     assert.equal(await page.getByRole("log").locator("> div").count(), 1);
+  },
+  async "patience slider and speed button"() {
+    const { page } = await open();
+    const before = await page.locator("[aria-label=Demo] dl").innerText();
+    await page.getByRole("slider").press("End");
+    await page.waitForFunction((old) => document.querySelector("[aria-label=Demo] dl").innerText !== old, before);
+    await page.getByRole("button", { name: "Measure on this device" }).click();
+    await page.getByText(/times faster than real time/).waitFor();
   },
   async "a model that does not load can be retried"() {
     const context = await browser.newContext(), page = await context.newPage();

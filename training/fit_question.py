@@ -1,7 +1,8 @@
 """Fit the question branch and its simpler rivals on frozen trunk output. Usage: fit_question.py DATA WORK QUESTION.pt
 
 Rivals: B adds one number when the question asks for a field, D also sees elapsed time, P is the question without the
-sound. Settings are chosen by leaving out callers inside the training calls; development calls are only scored.
+sound, C is all of Q but is told the same line for every answer, so Q against C is what the question itself adds.
+Settings are chosen by leaving out callers inside the training calls; development calls are only scored.
 Writes WORK/arms-train.npz and WORK/arms-dev.npz with one row of 40 logits per pause or end.
 """
 import sys
@@ -14,6 +15,7 @@ from model import Adapter, Question
 from words import Words
 
 DROP, FOLDS = .2, 5
+SAME = 0           # the word pieces of one fixed line, set in main
 
 
 class Fold:
@@ -44,12 +46,13 @@ class Arm(nn.Module):
         super().__init__()
         self.kind, self.base = kind, nn.Parameter(torch.zeros(1))
         if kind in "BD": self.k = nn.Parameter(torch.zeros({"B": 1, "D": 3}[kind]))
-        if kind in "PQ": self.ask, self.fix = Question(words.table), Adapter(interact=kind == "Q")
+        if kind in "PQC": self.ask, self.fix = Question(words.table), Adapter(interact=kind != "P")
 
     def delta(self, f, i, ids):
         if self.kind == "A": return 0
         if self.kind == "B": return self.k[0] * f.flag[i]
         if self.kind == "D": return self.k[0] * f.flag[i] + self.k[1] * f.time[i] + self.k[2] * f.flag[i] * f.time[i]
+        if self.kind == "C": ids = (ids != 0).any(1, keepdim=True) * SAME
         lines, at = torch.unique(torch.as_tensor(f.turn)[i], return_inverse=True)
         return self.fix(f.h[i], self.ask(ids[lines])[at])
 
@@ -81,11 +84,12 @@ if __name__ == "__main__":
     torch.set_num_threads(1)
     words = Words(work)
     tr, dev = (Fold(data, work, n, words) for n in ("train", "dev"))
+    SAME = torch.tensor([words("how can i help you today")])
     group = tr.caller % FOLDS
     arms = {"A": (tr.z.numpy(), dev.z.numpy())}
-    for kind in "BDPQ":
+    for kind in "BDPCQ":
         best = (9,)
-        for epochs, decay in ((5, .01), (15, .01), (15, .3), (40, .3)) if kind in "PQ" else ((40, 0),):
+        for epochs, decay in ((5, .01), (15, .01), (15, .3), (40, .3)) if kind in "PCQ" else ((40, 0),):
             loss = 0
             for k in range(FOLDS):
                 arm = train(kind, tr, np.flatnonzero(group != k), words, epochs, decay)

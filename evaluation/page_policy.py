@@ -4,6 +4,7 @@ Unlike compare_arms.py nothing here is told where a pause starts: the model's ow
 mistakes count. Policies are chosen on development calls with the pack's limits. Labels are unaudited.
 """
 import json, sys
+from functools import cache
 from itertools import product
 from multiprocessing import Pool
 from pathlib import Path
@@ -17,6 +18,7 @@ from words import Words
 
 STEP, LIMIT, ONSET = 20, 1000, 3
 WAIT, FLAGGED_WAIT, SCORES = range(200, 301, 20), range(200, 601, 20), 19
+BUDGETS, WAITS = range(300, 701, 50), range(200, 701, 50)
 
 
 @torch.no_grad()
@@ -70,6 +72,7 @@ if __name__ == "__main__":
     at = lambda a, runs, *policy: [a.origin + t for t in replies(runs, *policy)]
     def run(lane, t, w, fw=None):
         return replay.score(answers, [at(a, h, lane, t, fw if fw and a.flagged else w) for a, h in zip(answers, heard)])
+    scores = cache(lambda *p: full(run(*p)))
     timers = {w: full(replay.score(answers, [at(a, h, 0, -np.inf, w) for a, h in zip(answers, heard)])) for w in WAIT}
     ok = lambda r: r["mean"] <= 300 and r["p95"] <= 1000
     fit = {w: r for w, r in timers.items() if ok(r)}
@@ -89,4 +92,14 @@ if __name__ == "__main__":
         for ref in "sound", "sound + rule":
             if ref in chosen:
                 print("points saved by the question over", ref, {g: f"{x:.1f} ({a:.1f} to {b:.1f})" for g, (x, a, b, _) in replay.compare(chosen[ref][1], chosen["question"][1]).items()})
-        Path(out).write_text(json.dumps({k: chosen[k][0] for k in ("sound", "question")}))
+    steps = []
+    for most in BUDGETS:                    # the page's slider: fewest pauses cut into when the mean wait may be this long
+        step = {"most": most}
+        for name, lane in ("sound", 0), ("question", 1):
+            tried = [(r["all"], r["mean"], t, w) for t in cut[lane] for w in WAITS if (r := scores(lane, t, w))["mean"] <= most and r["p95"] <= 1000]
+            if not tried: break
+            c, mean, t, w = min(tried)
+            step[name] = dict(score=lane + 1, threshold=round(float(t), 4), wait=w, cut=round(100 * c, 1), mean=round(mean))
+        else: steps.append(step)
+    for s in steps: print(s["most"], *(f"{n} {s[n]['cut']}% at {s[n]['mean']} ms (score>{s[n]['threshold']}, {s[n]['wait']})" for n in ("sound", "question")))
+    Path(out).write_text(json.dumps(steps))
