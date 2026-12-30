@@ -4,7 +4,7 @@
 
 [**Open the live demo**](https://thribhuvan003.github.io/one-more-beat/)
 
-![The same phone number heard by two bots. Sound only cuts in after "three". Sound and question waits for the last digit.](docs/demo.png)
+![The same phone number heard by two bots. Sound only cuts in after "three". Sound and question waits for the last digit.](web/public/demo.png)
 
 ## Design
 

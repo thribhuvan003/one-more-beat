@@ -19,5 +19,5 @@
   "On LiveKit’s benchmark, no. The question made no difference we could measure there. It learned from bank questions, and those conversations are different.",
   "Treat the bank-call numbers as provisional. The settings were chosen on those same calls, and a person still has to check the pauses a machine marked."
  ],
- "limits": "It still cuts into about half of the pauses in practice bank calls when it must reply in 0.3 s. Long addresses are hardest: try “One it gets wrong”. The question only helped on bank calls, LiveKit’s own small model is clearly better on LiveKit’s benchmark, and Smart Turn wins on its own test, 93% against 84%."
+ "limits": "It still cuts into about half of the pauses in practice bank calls when it must reply in 0.3 s. Long addresses are hardest: try “One it gets wrong”. The question only helped on bank calls, LiveKit’s own small model is clearly better on LiveKit’s benchmark, and Smart Turn wins on its own test, 93.1% against 84.5%."
 }
