@@ -22,7 +22,7 @@
 
 eot-bench was run once, after every weight and setting was frozen (English, 2,288 turns).
 
-**Limits.** The question helped on bank calls but made no measurable difference on eot-bench. Smart Turn is better on its own test clips (93.1% against 84.5%). The bank-call numbers are provisional: settings were chosen on those calls, and the machine-made pause labels did not pass a listening check (of 40, 24 right, 4 wrong, 12 unsure). English only.
+**Limits.** The question helped on bank calls but made no measurable difference on eot-bench. Smart Turn is better on its own test clips (93.1% against 84.5%). The bank-call numbers are provisional: settings were chosen on those calls, and the machine-made pause labels did not pass a listening check (of 40, 24 right, 4 wrong, 12 unsure). The slider on the page shows 52%, not 51%, because there the bot also has to notice the silence by itself. English only.
 
 ## Run it
 
