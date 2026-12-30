@@ -18,11 +18,11 @@
 | Download, compressed | **1.6 MB** | 11.4 MB, Smart Turn v3.2 int8 with ONNX Runtime Web |
 | [LiveKit eot-bench](https://github.com/livekit/eot-bench), pauses cut into at 600 ms | **22.8%** | 22.9%, Smart Turn v3.2. 12.9%, LiveKit v1.1-mini |
 | LiveKit eot-bench, wait at 5% cut in | **1,384 ms** | 1,384 ms, Smart Turn v3.2. 1,124 ms, LiveKit v1.1-mini |
-| Practice bank calls, pauses cut into at 0.3 s | **51%** | 82%, a 300 ms timer. 68%, same network without the real question |
+| Practice bank calls (provisional), pauses cut into at 0.3 s | **51%** | 82%, a 300 ms timer. 68%, same network without the real question |
 
 eot-bench was run once, after every weight and setting was frozen (English, 2,288 turns).
 
-**Limits.** The question helped on bank calls but made no measurable difference on eot-bench. Smart Turn is better on its own test clips (93.1% against 84.5%). The bank-call numbers are provisional: settings were chosen on those calls, and a person still has to check the pause labels. English only.
+**Limits.** The question helped on bank calls but made no measurable difference on eot-bench. Smart Turn is better on its own test clips (93.1% against 84.5%). The bank-call numbers are provisional: settings were chosen on those calls, and the machine-made pause labels did not pass a listening check (of 40, 24 right, 4 wrong, 12 unsure). English only.
 
 ## Run it
 

@@ -157,7 +157,7 @@ function Patience({ settings, patience, onPatience }: { settings: Lanes[]; patie
         <span className="text-sm text-muted-foreground">Up to {now.most} ms on average. The lanes above move with it.</span>
       </label>
       <dl className="grid gap-2 text-sm">
-        <dt className="text-muted-foreground">Pauses cut into on practice calls</dt>
+        <dt className="text-muted-foreground">Pauses cut into on practice calls, provisional</dt>
         {([["Sound only", now.sound.cut], ["Sound and question", now.question.cut]] as const).map(([name, cut]) => (
           <dd key={name} className="grid grid-cols-[9rem_1fr_3.5rem] items-center gap-2">
             <span>{name}</span>

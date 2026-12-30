@@ -14,7 +14,7 @@
 | LiveKit eot-bench, English, run once | 22.8% of pauses cut into at 600 ms, 50.4% at 300 ms |
 | Difference from Smart Turn v3.2 there, 95% range | -1.9 to 1.7 points at 600 ms, -0.2 to 7.1 at 300 ms |
 | Smart Turn's own 7,819 English test clips | 84.5% right, against 93.1% for Smart Turn v3.2 int8 |
-| Harper Valley development calls | [practice-arms.txt](evaluation/practice-arms.txt), [practice-page.txt](evaluation/practice-page.txt) |
+| Harper Valley development calls | [practice-arms.txt](evaluation/practice-arms.txt), [practice-page.txt](evaluation/practice-page.txt). Provisional: the pause labels did not pass a listening check (of 40, 24 right, 4 wrong, 12 unsure) |
 
 **Not tested.** Harper Valley test calls are still sealed. Other languages, noisy rooms and real customers are untested.
 

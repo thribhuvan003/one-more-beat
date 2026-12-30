@@ -12,12 +12,12 @@
  "numbers": [
   { "what": "One 20 ms step", "value": "0.17 ms", "against": "2.1 times faster than ONNX Runtime Web running the same network" },
   { "what": "Whole download", "value": "1.6 MB", "against": "7 times smaller than Smart Turn v3.2 and ONNX Runtime Web together" },
-  { "what": "Pauses cut into on practice bank calls", "value": "51%", "against": "82% for a 300 ms timer, at the same average wait" }
+  { "what": "Pauses cut into on practice bank calls, provisional", "value": "51%", "against": "82% for a 300 ms timer, at the same average wait" }
  ],
  "question": [
-  "On practice bank calls, yes. At the same average wait of about 0.3 s, the bot cut into 51% of pauses with the question and 68% when the same network was told one fixed line instead.",
+  "On practice bank calls, yes, but that result is provisional because the pause labels did not pass a listening check. At the same average wait of about 0.3 s, the bot cut into 51% of pauses with the question and 68% when the same network was told one fixed line instead.",
   "On LiveKit’s benchmark, no. The question made no difference we could measure there. It learned from bank questions, and those conversations are different.",
-  "Treat the bank-call numbers as provisional. The settings were chosen on those same calls, and a person still has to check the pauses a machine marked."
+  "Treat the bank-call numbers as provisional. The settings were chosen on those same calls, and a machine marked the pauses. A person listened to 40 of them: 24 were right, 4 wrong and 12 unsure, which did not pass."
  ],
- "limits": "It still cuts into about half of the pauses in practice bank calls when it must reply in 0.3 s. Long addresses are hardest: try “One it gets wrong”. The question only helped on bank calls, LiveKit’s own small model is clearly better on LiveKit’s benchmark, and Smart Turn wins on its own test, 93.1% against 84.5%."
+ "limits": "It still cuts into about half of the pauses in practice bank calls when it must reply in 0.3 s. That number is provisional. Long addresses are hardest: try “One it gets wrong”. The question only helped on bank calls, LiveKit’s own small model is clearly better on LiveKit’s benchmark, and Smart Turn wins on its own test, 93.1% against 84.5%."
 }
